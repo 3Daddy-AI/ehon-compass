@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>えほんコンパス｜読み聞かせ本えらびサポート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF5EA; --paper2:#F5EDDD; --ink:#3A342B; --ink-soft:#6E6355;
+  --kaki:#E06A38; --kaki-deep:#C45020; --midori:#3E8E7E; --karashi:#E0A93E;
+  --card:#FFFDF7; --line:#E4D9C4;
+  --shadow:0 2px 0 rgba(58,52,43,.08), 0 10px 24px -12px rgba(58,52,43,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  background:var(--paper); color:var(--ink); line-height:1.7;
+  background-image:radial-gradient(rgba(58,52,43,.045) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 90px}
+/* ---------- header ---------- */
+header{padding:46px 0 10px;text-align:center;position:relative}
+.logo{
+  font-family:"Kiwi Maru",serif;font-size:clamp(30px,6vw,44px);font-weight:500;
+  letter-spacing:.06em;line-height:1.3;
+}
+.logo .dot{color:var(--kaki)}
+.tagline{color:var(--ink-soft);font-size:14px;margin-top:6px;letter-spacing:.12em}
+.ribbon{
+  display:inline-block;margin-top:16px;background:var(--midori);color:#FFFDF7;
+  font-size:12.5px;padding:5px 18px;border-radius:999px;letter-spacing:.1em;
+}
+/* ---------- form sections ---------- */
+.panel{
+  background:var(--card);border:1.5px solid var(--line);border-radius:22px;
+  padding:26px 26px 22px;margin-top:22px;box-shadow:var(--shadow);position:relative;
+}
+.panel h2{
+  font-family:"Kiwi Maru",serif;font-size:17px;font-weight:500;display:flex;align-items:center;gap:10px;
+  margin-bottom:4px;
+}
+.step{
+  width:28px;height:28px;border-radius:50%;background:var(--kaki);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none;
+  font-family:"Zen Maru Gothic",sans-serif;font-weight:700;
+}
+.panel .hint{font-size:12.5px;color:var(--ink-soft);margin-bottom:14px}
+.optional{font-size:11px;color:var(--midori);border:1px solid var(--midori);border-radius:999px;padding:1px 10px;margin-left:auto;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{
+  border:1.5px solid var(--line);background:var(--paper2);border-radius:999px;
+  padding:7px 16px;font-size:14px;cursor:pointer;user-select:none;
+  transition:transform .12s ease, background .15s, border-color .15s, color .15s;
+  font-family:inherit;color:var(--ink);
+}
+.chip:hover{transform:translateY(-2px);border-color:var(--kaki)}
+.chip.on{background:var(--kaki);border-color:var(--kaki-deep);color:#fff;font-weight:700}
+.chip.on.g2{background:var(--midori);border-color:var(--midori)}
+.chip .em{margin-right:4px}
+/* read-books input */
+.readrow{display:flex;gap:10px;margin-bottom:12px}
+.readrow input{
+  flex:1;font-family:inherit;font-size:15px;padding:10px 16px;border:1.5px solid var(--line);
+  border-radius:14px;background:var(--paper2);color:var(--ink);outline:none;
+}
+.readrow input:focus{border-color:var(--kaki)}
+.readrow button{
+  font-family:inherit;font-size:14px;font-weight:700;padding:10px 20px;border-radius:14px;
+  border:none;background:var(--ink);color:var(--paper);cursor:pointer;
+}
+.readlist{display:flex;flex-wrap:wrap;gap:8px}
+.readtag{
+  background:var(--karashi);color:#3A2E12;font-size:13px;padding:5px 12px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:7px;font-weight:500;
+}
+.readtag b{cursor:pointer;font-weight:700;opacity:.65}
+.readtag b:hover{opacity:1}
+/* ---------- actions ---------- */
+.actions{display:flex;gap:12px;margin-top:26px;justify-content:center;flex-wrap:wrap}
+.btn-main{
+  font-family:"Kiwi Maru",serif;font-size:18px;letter-spacing:.14em;
+  background:var(--kaki);color:#fff;border:none;border-radius:999px;padding:15px 46px;
+  cursor:pointer;box-shadow:0 4px 0 var(--kaki-deep);transition:transform .1s, box-shadow .1s;
+}
+.btn-main:active{transform:translateY(3px);box-shadow:0 1px 0 var(--kaki-deep)}
+.btn-sub{
+  font-family:inherit;font-size:14px;background:transparent;color:var(--ink-soft);
+  border:1.5px solid var(--line);border-radius:999px;padding:12px 26px;cursor:pointer;
+}
+.btn-sub:hover{border-color:var(--ink-soft)}
+/* ---------- results ---------- */
+#results{margin-top:40px}
+.res-head{text-align:center;margin-bottom:8px}
+.res-head h2{font-family:"Kiwi Maru",serif;font-size:24px;font-weight:500}
+.res-head p{font-size:13px;color:var(--ink-soft)}
+.book{
+  background:var(--card);border:1.5px solid var(--line);border-radius:20px;
+  padding:22px 24px;margin-top:18px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:56px 1fr;gap:18px;
+  animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both;
+}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.rank{
+  font-family:"Kiwi Maru",serif;font-size:15px;color:#fff;background:var(--ink);
+  width:56px;height:56px;border-radius:16px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;line-height:1.1;flex:none;
+}
+.rank span{font-size:22px}
+.book:nth-child(2) .rank{background:var(--kaki)}
+.book:nth-child(3) .rank{background:var(--karashi);color:#3A2E12}
+.book:nth-child(4) .rank{background:var(--midori)}
+.book h3{font-family:"Kiwi Maru",serif;font-size:19px;font-weight:500;line-height:1.45}
+.book .meta{font-size:12.5px;color:var(--ink-soft);margin:2px 0 8px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.badge-age{color:var(--midori);font-weight:700}
+.badge-series{color:var(--kaki-deep)}
+.book .desc{font-size:14px}
+.why{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.why span{
+  font-size:11.5px;background:var(--paper2);border:1px dashed var(--kaki);color:var(--kaki-deep);
+  border-radius:999px;padding:2px 11px;
+}
+.booklink{
+  display:inline-block;margin-top:10px;font-size:12.5px;color:var(--midori);
+  text-decoration:none;border-bottom:1px dashed var(--midori);
+}
+.empty{
+  text-align:center;padding:40px 10px;color:var(--ink-soft);font-size:14px;
+  background:var(--paper2);border-radius:20px;margin-top:18px;
+}
+footer{margin-top:60px;text-align:center;font-size:11.5px;color:var(--ink-soft);line-height:2}
+@media(max-width:560px){
+  .book{grid-template-columns:44px 1fr;padding:18px 16px}
+  .rank{width:44px;height:44px;border-radius:12px;font-size:12px}
+  .rank span{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo">えほんコンパス<span class="dot">。</span></div>
+  <div class="tagline">— 我が子にぴったりの読み聞かせ絵本が見つかる —</div>
+  <div class="ribbon">ぜんぶ入力しなくてOK。わかるところだけ選んでね</div>
+</header>
+
+<section class="panel">
+  <h2><span class="step">1</span>お子さんの年齢<span class="optional">にんい</span></h2>
+  <p class="hint">読み聞かせは対象年齢より少し上の本も楽しめます。前後の年齢の本も少しだけ混ぜてご提案します。</p>
+  <div class="chips" id="ageChips"></div>
+</section>
+
+<section class="panel">
+  <h2><span class="step">2</span>性別<span class="optional">にんい</span></h2>
+  <p class="hint">好みの傾向をほんの少しだけ反映します（研究では、好みの男女差は生まれつきより周囲の関わりの影響が大きいとされています。「すきなもの」の入力があればそちらを優先します）。</p>
+  <div class="chips" id="genderChips"></div>
+</section>
+
+<section class="panel">
+  <h2><span class="step">3</span>すきなもの<span class="optional">にんい・いくつでも</span></h2>
+  <p class="hint">お子さんが夢中になっているものを選んでください。いちばん強くおすすめに反映されます。</p>
+  <div class="chips" id="themeChips"></div>
+</section>
+
+<section class="panel">
+  <h2><span class="step">4</span>性格・タイプ<span class="optional">にんい・いくつでも</span></h2>
+  <p class="hint">性格に「合う本・合わない本」があるのではなく、性格によって「刺さりやすい切り口」が変わります。</p>
+  <div class="chips" id="persChips"></div>
+</section>
+
+<section class="panel">
+  <h2><span class="step">5</span>これまでに読んだ本・好きだった本<span class="optional">にんい</span></h2>
+  <p class="hint">入力した本はおすすめから除外し、「同じシリーズ・同じ作者・つながりのある本」を優先してご提案します。</p>
+  <div class="readrow">
+    <input id="readInput" list="bookTitles" placeholder="例: だるまさんが（入力すると候補が出ます）">
+    <button id="readAdd">追加</button>
+  </div>
+  <datalist id="bookTitles"></datalist>
+  <div class="readlist" id="readList"></div>
+</section>
+
+<div class="actions">
+  <button class="btn-main" id="go">おすすめの絵本をみる</button>
+  <button class="btn-sub" id="more" style="display:none">ほかの本もみる</button>
+  <button class="btn-sub" id="reset">条件をクリア</button>
+</div>
+
+<div id="results"></div>
+
+<footer>
+  収録データ: くもんのすいせん図書(5A〜A)・絵本ナビ テーマ別セレクト・ミリオンセラー絵本一覧・<br>
+  こどもの本総選挙・各出版社/専門サイトの年齢別/テーマ別推薦リスト・読み聞かせ研究の知見をもとに約150冊を厳選<br>
+  えほんコンパス — 読み聞かせの時間が、親子のいちばんあたたかい時間になりますように。
+</footer>
+</div>
+
+<script>
+/* ================= テーマ・性格の定義 ================= */
+const THEMES = {
+  norimono:{l:"のりもの・でんしゃ",e:"🚃"}, dobutsu:{l:"どうぶつ",e:"🐻"},
+  kyoryu:{l:"きょうりゅう",e:"🦕"}, mushi:{l:"むし・小さな生きもの",e:"🐛"},
+  umi:{l:"うみの生きもの",e:"🐟"}, tabemono:{l:"たべもの",e:"🍞"},
+  obake:{l:"おばけ・ちょっとこわい",e:"👻"}, warai:{l:"わらえるお話",e:"🤣"},
+  oyasumi:{l:"ねんね・おやすみ",e:"🌙"}, oshare:{l:"プリンセス・おしゃれ",e:"👗"},
+  bouken:{l:"ぼうけん・ファンタジー",e:"🗺️"}, kagaku:{l:"かがく・ずかん",e:"🔍"},
+  kotoba:{l:"ことば・うたあそび",e:"🎵"}, kisetsu:{l:"きせつ・しぜん",e:"🌸"},
+  kazoku:{l:"かぞく・ともだち",e:"🤝"}, esagashi:{l:"えさがし・しかけ",e:"👀"},
+  seikatsu:{l:"せいかつ(トイレ・おふろ等)",e:"🪥"}, mukashi:{l:"むかしばなし・めいさく",e:"🏯"}
+};
+const PERS = {
+  hazukashi:{l:"はずかしがりや",e:"😊",note:"一歩ふみだす主人公の本"},
+  kappatsu:{l:"活発・元気いっぱい",e:"⚡",note:"声を出して参加できる本"},
+  kowagari:{l:"慎重・こわがりさん",e:"🛡️",note:"くり返しの安心感がある本"},
+  amaenbo:{l:"あまえんぼう",e:"🤗",note:"ぎゅっとしたくなる本"},
+  nazenaze:{l:"好奇心おうせい",e:"❓",note:"「なぜ?」に答える本"},
+  jikkuri:{l:"じっくり集中派",e:"🧩",note:"絵さがし・書きこみの多い本"},
+  kanjusei:{l:"感受性ゆたか",e:"💧",note:"気もちを味わう本"},
+  yancha:{l:"やんちゃ・いたずら好き",e:"😈",note:"いたずら心を笑いにかえる本"}
+};
+
+/* ================= 絵本データベース (調査に基づく約150冊) =================
+ t:題名 a:作者 ak:作者キー min/max:目安年齢 th:テーマ pe:性格 g:傾向 pop:人気度1-5
+ s:シリーズ ms:発行万部 d:ひとこと rel:「この本が好きなら」 */
+const BOOKS = [
+{id:"inai",t:"いないいないばあ",a:"松谷みよ子/瀬川康男",ak:"松谷みよ子",min:0,max:1,th:["kotoba","kazoku"],pe:["amaenbo"],pop:5,ms:764,s:"松谷みよ子あかちゃんの本",d:"日本で一番読まれている赤ちゃん絵本。「ばあ」のたびに笑顔がこぼれます。",rel:["iiokao","inaiasobi"]},
+{id:"iiokao",t:"いいおかお",a:"松谷みよ子/瀬川康男",ak:"松谷みよ子",min:0,max:1,th:["kazoku","tabemono"],pe:["amaenbo"],pop:4,ms:223,s:"松谷みよ子あかちゃんの本",d:"ふうちゃんの「いいおかお」に、読んでいる子もつられていいおかおに。"},
+{id:"ofurochapu",t:"おふろでちゃぷちゃぷ",a:"松谷みよ子/いわさきちひろ",ak:"松谷みよ子",min:0,max:2,th:["seikatsu"],pe:["kappatsu"],pop:4,ms:202,d:"お風呂ぎらいの子もこれで「はいる!」。いわさきちひろの絵が優しい。"},
+{id:"jaja",t:"じゃあじゃあびりびり",a:"まついのりこ",min:0,max:1,th:["kotoba"],pe:["kappatsu"],pop:5,ms:354,d:"みず「じゃあじゃあ」かみ「びりびり」。擬音の心地よさは0歳から届きます。"},
+{id:"darumaga",t:"だるまさんが",a:"かがくいひろし",ak:"かがくいひろし",min:0,max:2,th:["warai","kotoba"],pe:["kappatsu","amaenbo"],pop:5,ms:412,s:"だるまさん",d:"「だ・る・ま・さ・ん・が…」で赤ちゃんが声をあげて笑う国民的絵本。",rel:["darumano","darumato","mokumoku"]},
+{id:"darumano",t:"だるまさんの",a:"かがくいひろし",ak:"かがくいひろし",min:0,max:2,th:["warai","kotoba"],pe:["kappatsu"],pop:5,ms:297,s:"だるまさん",d:"だるまさんの「め」「て」…からだ遊びにもつながる2作目。"},
+{id:"darumato",t:"だるまさんと",a:"かがくいひろし",ak:"かがくいひろし",min:0,max:2,th:["warai","tabemono"],pe:["kappatsu"],pop:5,ms:297,s:"だるまさん",d:"いちごさん・ばななさんと「ぺこっ」。ふれあい遊びが広がる3作目。"},
+{id:"mokomoko",t:"もこ もこもこ",a:"谷川俊太郎/元永定正",min:0,max:2,th:["kotoba"],pe:["jikkuri","kanjusei"],pop:4,d:"「もこ」「にょき」。意味を超えた音と形に赤ちゃんが釘づけになる不思議な名作。"},
+{id:"kudamono",t:"くだもの",a:"平山和子",min:0,max:2,th:["tabemono"],pe:["amaenbo"],pop:5,ms:237,d:"本物そっくりの果物に思わず手が伸びる。「さあ どうぞ」のやりとりが楽しい。",rel:["yasai"]},
+{id:"yasai",t:"やさい",a:"平山和子",min:1,max:3,th:["tabemono","kagaku"],pe:["nazenaze"],pop:3,d:"畑の野菜が八百屋さんに並ぶまで。食育のはじめの一歩に。"},
+{id:"kingyo",t:"きんぎょが にげた",a:"五味太郎",ak:"五味太郎",min:1,max:3,th:["esagashi"],pe:["jikkuri"],pop:5,ms:345,d:"「どこににげた?」指さしが止まらない絵さがしの大定番。",rel:["uzura","koro","tokochan"]},
+{id:"gatan",t:"がたん ごとん がたん ごとん",a:"安西水丸",min:0,max:2,th:["norimono"],pe:["kappatsu"],pop:5,ms:280,d:"「のせてくださーい」。哺乳瓶やりんごを乗せて走る、はじめての電車絵本。",rel:["denshanotte","senro"]},
+{id:"kuttsuita",t:"くっついた",a:"三浦太郎",min:0,max:2,th:["kazoku"],pe:["amaenbo"],pop:4,d:"最後はおかあさんと「くっついた」。読むたびほっぺを寄せたくなる一冊。"},
+{id:"pyon",t:"ぴょーん",a:"まつおかたつひで",min:0,max:2,th:["dobutsu","warai"],pe:["kappatsu"],pop:4,d:"かえるもねこも「ぴょーん」。読みながら親子でジャンプしたくなる。"},
+{id:"minnaunchi",t:"みんなうんち",a:"五味太郎",ak:"五味太郎",min:2,max:5,th:["warai","kagaku"],pe:["nazenaze","yancha"],pop:4,d:"「いきものは食べるからみんなうんちをする」。笑いながら学べるかがく絵本。"},
+{id:"zokun",t:"ぞうくんのさんぽ",a:"なかのひろたか",min:2,max:4,th:["dobutsu","warai"],pe:["kappatsu"],pop:4,d:"背中にどんどん友だちを乗せて…どっぼーん! 結末に大笑いの散歩絵本。"},
+{id:"shirokuma_hotcake",t:"しろくまちゃんのほっとけーき",a:"わかやまけん",min:1,max:3,th:["tabemono"],pe:["jikkuri"],pop:5,ms:374,s:"こぐまちゃん",d:"「ぽたあん・ぷつぷつ」焼ける音の見開きが伝説的。ホットケーキを作りたくなる。",rel:["karasupan","sandwich","kogumaunten"]},
+{id:"kogumaunten",t:"こぐまちゃんのうんてんしゅ",a:"わかやまけん",min:1,max:3,th:["norimono"],pe:["kappatsu"],pop:3,s:"こぐまちゃん",d:"バスの運転手になったこぐまちゃん。乗り物好きへのこぐまちゃん入門。"},
+{id:"kokko",t:"おやすみなさいコッコさん",a:"片山健",min:1,max:3,th:["oyasumi"],pe:["kowagari"],pop:3,d:"「コッコさんおやすみ」。静かな夜の空気ごと眠りに誘う寝かしつけの名作。"},
+{id:"banana",t:"バナナです",a:"川端誠",min:0,max:1,th:["tabemono"],pop:3,d:"ページをめくるたび「バナナです」。シンプルの極みが赤ちゃんに刺さる。"},
+{id:"ohisama",t:"おひさま あはは",a:"前川かずお",min:0,max:2,th:["kazoku"],pe:["kanjusei"],pop:3,d:"おひさまも木もみんな「あはは」。読み手も自然と笑顔になる一冊。"},
+{id:"kaokao",t:"かお かお どんなかお",a:"柳原良平",min:0,max:2,th:["kotoba"],pe:["kanjusei"],pop:3,d:"たのしい顔、かなしい顔。表情への興味を引き出すファーストブック。"},
+{id:"kumasan_nani",t:"くまさん くまさん なにみてるの?",a:"エリック・カール",ak:"エリック・カール",min:1,max:3,th:["dobutsu","kotoba"],pop:3,d:"リズミカルな問いかけと鮮やかな動物たち。英語版と読み比べても◎。"},
+{id:"koro",t:"コロちゃんはどこ?",a:"エリック・ヒル",min:1,max:3,th:["esagashi","dobutsu"],pe:["jikkuri"],pop:3,d:"めくって探すしかけ絵本の元祖。子いぬのコロちゃんはどこかな?"},
+{id:"iyadaiyada",t:"いやだいやだ",a:"せなけいこ",ak:"せなけいこ",min:1,max:3,th:["seikatsu","kazoku"],pe:["yancha"],pop:4,s:"いやだいやだの絵本",d:"「いやだいやだ」ばかり言ってると…イヤイヤ期に親子で笑える処方箋。"},
+{id:"nenaiko",t:"ねないこ だれだ",a:"せなけいこ",ak:"せなけいこ",min:1,max:4,th:["obake","oyasumi"],pe:["yancha"],pop:5,ms:356,s:"いやだいやだの絵本",d:"夜ふかしする子はおばけの世界へ…。こわいのになぜか大好きになる超定番。",rel:["iyadaiyada","barbapapa"]},
+{id:"tamago",t:"たまごのあかちゃん",a:"神沢利子/柳生弦一郎",min:1,max:3,th:["dobutsu","kagaku"],pe:["nazenaze"],pop:3,d:"「たまごのなかであかちゃんがかくれんぼ」。でておいでーと呼びかける絵本。"},
+{id:"ringodosun",t:"りんごが ドスーン",a:"多田ヒロシ",min:1,max:3,th:["tabemono","warai"],pe:["kappatsu"],pop:3,d:"巨大りんごをみんなでもぐもぐ。「ドスーン」の迫力に笑いが起きる。"},
+{id:"ushiro",t:"うしろにいるのだあれ",a:"ふくだとしお",min:1,max:3,th:["dobutsu","esagashi"],pe:["jikkuri"],pop:3,d:"「うしろにいるの、だあれ?」と続く安心のくり返し。"},
+{id:"otsukisama",t:"おつきさまこんばんは",a:"林明子",ak:"林明子",min:0,max:2,th:["oyasumi","kisetsu"],pe:["amaenbo","kowagari"],pop:5,ms:255,d:"夜空のおつきさまにごあいさつ。寝る前の儀式になる静かな名作。"},
+{id:"daisukigyu",t:"だいすき ぎゅっ ぎゅっ",a:"フィリス・ゲイシャイトー",min:0,max:3,th:["kazoku"],pe:["amaenbo"],pop:3,d:"1日の節目ごとに「ぎゅっ」。読み終わるころには抱きしめ合っているはず。"},
+{id:"gyu",t:"ぎゅ",a:"はるな檸檬",min:0,max:2,th:["kazoku"],pe:["amaenbo","kowagari"],pop:3,d:"臨床発達心理士と作ったスキンシップ絵本。不安な夜の安心スイッチに。"},
+{id:"oyako",t:"どうぶつのおやこ",a:"薮内正幸",min:0,max:2,th:["dobutsu"],pe:["kanjusei"],pop:3,d:"文字のない精緻な動物親子の絵。「わんわんだね」と会話が生まれる。"},
+{id:"jidosha",t:"じどうしゃ",a:"バイロン・バートン",ak:"バイロン・バートン",min:0,max:2,th:["norimono"],pop:3,d:"シンプルな色と形で車がずらり。乗り物好きの最初の一冊に。"},
+{id:"denshanotte",t:"でんしゃにのって",a:"とよたかずひこ",ak:"とよたかずひこ",min:1,max:3,th:["norimono","dobutsu"],pop:4,d:"うららちゃんの電車にワニやクマが「のせてくださーい」。駅名アナウンスも楽しい。",rel:["kankan_densha","senro"]},
+{id:"momon",t:"どんどこ ももんちゃん",a:"とよたかずひこ",ak:"とよたかずひこ",min:1,max:3,th:["warai","kazoku"],pe:["kappatsu","amaenbo"],pop:4,s:"ももんちゃんあそぼう",d:"どんどこどんどこ急ぐももんちゃん。ゴールはおかあさんのぎゅっ。"},
+{id:"kotokoto",t:"コトコトでんしゃ",a:"とよたかずひこ",ak:"とよたかずひこ",min:0,max:2,th:["norimono"],pop:3,s:"あかちゃんのりものえほん",d:"「コトコト」走るシンプル電車。0歳の子鉄デビューに。"},
+{id:"inaiasobi",t:"いないいないばああそび",a:"きむらゆういち",min:0,max:2,th:["kotoba","warai"],pop:4,ms:284,s:"あかちゃんのあそびえほん",d:"めくると「ばあ!」のしかけ。自分でめくりたい子に。",rel:["goaisatsu"]},
+{id:"goaisatsu",t:"ごあいさつあそび",a:"きむらゆういち",min:0,max:2,th:["seikatsu"],pop:3,ms:217,s:"あかちゃんのあそびえほん",d:"「こんにちは」のおじぎしかけ。あいさつが好きになる。"},
+{id:"unchipoton",t:"うんちがぽとん",a:"アロナ・フランケル",min:1,max:3,th:["seikatsu","warai"],pop:3,d:"おまるにうんちがぽとん! トイレトレーニングの世界的定番。",rel:["toire"]},
+{id:"toire",t:"トイレいけるかな",a:"わらべきみか",min:1,max:3,th:["seikatsu"],pop:3,d:"「といれでちっち できるかな?」トイトレ応援のやさしい一冊。"},
+{id:"kyukyu",t:"きゅっ きゅっ きゅっ",a:"林明子",ak:"林明子",min:0,max:2,th:["seikatsu","tabemono"],pe:["amaenbo"],pop:3,d:"こぼしたスープを「きゅっきゅっきゅっ」。お世話ごっこが始まる絵本。"},
+{id:"usako",t:"ちいさなうさこちゃん",a:"ディック・ブルーナ",ak:"ディック・ブルーナ",min:1,max:4,th:["dobutsu","kazoku"],pop:4,ms:204,s:"うさこちゃん(ミッフィー)",d:"世界中で愛されるミッフィー誕生の物語。はっきりした色は赤ちゃんにも。"},
+{id:"nontanburanko",t:"ノンタン ぶらんこのせて",a:"キヨノサチコ",ak:"キヨノサチコ",min:2,max:4,th:["kazoku"],pe:["yancha"],pop:5,ms:284,s:"ノンタン",d:"ぶらんこを譲れないノンタン。「10かぞえたらかわりばんこ」を遊びながら学ぶ。",rel:["nontanoyasumi"]},
+{id:"nontanoyasumi",t:"ノンタン おやすみなさい",a:"キヨノサチコ",ak:"キヨノサチコ",min:2,max:4,th:["oyasumi"],pe:["yancha"],pop:4,ms:267,s:"ノンタン",d:"まだ遊びたいノンタンもだんだん眠く…。寝たくない子と読みたい一冊。"},
+{id:"shimashima",t:"しましまぐるぐる",a:"かしわらあきお",min:0,max:1,th:["kotoba"],pop:4,s:"いっしょにあそぼ",d:"赤ちゃんが見つめやすい「しましま」と「ぐるぐる」。出産祝いの定番。"},
+{id:"zettaioshicha",t:"ぜったいに おしちゃダメ?",a:"ビル・コッター",min:2,max:5,th:["warai","esagashi"],pe:["yancha","kappatsu"],pop:4,d:"「押しちゃダメ」と言われるほど押したい! 参加型絵本の現代の定番。"},
+/* ---- 2〜4歳(くもん4A中心) ---- */
+{id:"nezumikun",t:"ねずみくんのチョッキ",a:"なかえよしを/上野紀子",min:2,max:4,th:["dobutsu","warai"],pe:["kanjusei"],pop:4,s:"ねずみくん",d:"お母さんが編んだチョッキをみんなが試着…のびのびーん。ラストに救いのある名作。"},
+{id:"sandwich",t:"サンドイッチ サンドイッチ",a:"小西英子",min:2,max:4,th:["tabemono"],pop:3,d:"ふわふわパンに具をのせて…本物より美味しそうと評判のごちそう絵本。"},
+{id:"rosie",t:"ロージーのおさんぽ",a:"パット・ハッチンス",ak:"パット・ハッチンス",min:2,max:4,th:["dobutsu","warai"],pe:["jikkuri"],pop:3,d:"めんどりロージーの後ろでキツネが大失敗の連続。絵がすべてを語るユーモア絵本。"},
+{id:"kumagari",t:"きょうはみんなでクマがりだ",a:"マイケル・ローゼン",min:3,max:6,th:["kotoba","bouken"],pe:["kappatsu"],pop:3,d:"「くさはらすいすい、かわはじゃぶじゃぶ」。声と体で参加する行進絵本。"},
+{id:"hanakunkun",t:"はなを くんくん",a:"ルース・クラウス",min:2,max:5,th:["kisetsu","dobutsu"],pe:["kanjusei"],pop:3,d:"雪の森で動物たちが目を覚まし、はなをくんくん…。春を見つける静かな喜び。"},
+{id:"waniwani",t:"わにわにのおふろ",a:"小風さち/山口マオ",min:2,max:4,th:["warai","seikatsu"],pe:["yancha"],pop:4,s:"わにわに",d:"リアルなワニがおもちゃで遊びシャワーで歌...ギャップに子どもは大喜び。"},
+{id:"henshin",t:"へんしんトンネル",a:"あきやまただし",min:3,max:6,th:["kotoba","warai"],pe:["kappatsu"],pop:4,s:"へんしんシリーズ",d:"「かっぱかっぱかっぱ…ぱかっぱかっ!」声に出した人から笑う言葉遊びの傑作。"},
+{id:"wanisan",t:"わにさんどきっ はいしゃさんどきっ",a:"五味太郎",ak:"五味太郎",min:3,max:6,th:["warai","seikatsu"],pop:3,d:"ワニも歯医者も「どきっ」。同じセリフが2つの意味になる仕掛けが見事。"},
+{id:"satsumaimo",t:"さつまのおいも",a:"中川ひろたか/村上康成",min:2,max:5,th:["tabemono","warai","kisetsu"],pe:["yancha"],pop:4,d:"おいもたちとつなひき対決! 最後はみんなで「ぷ〜」。いもほり前に必読。"},
+{id:"odekake",t:"おでかけのまえに",a:"筒井頼子/林明子",ak:"林明子",min:2,max:4,th:["kazoku","seikatsu"],pe:["yancha"],pop:3,d:"ピクニックの前に「お手伝い」したくてたまらないあやちゃん。親の心にも沁みる。"},
+{id:"omatase",t:"おまたせクッキー",a:"パット・ハッチンス",ak:"パット・ハッチンス",min:3,max:6,th:["tabemono","kazoku"],pe:["jikkuri"],pop:3,d:"クッキーを分けるたびお客さんが増えて…算数心も育つおやつ絵本。"},
+{id:"tokochan",t:"とこちゃんはどこ",a:"松岡享子/加古里子",min:2,max:4,th:["esagashi"],pe:["jikkuri"],pop:3,d:"赤い帽子のとこちゃんを人ごみから探せ! 日本の絵さがし絵本の古典。",rel:["juyonhiki_asa"]},
+{id:"kabakun",t:"かばくん",a:"岸田衿子/中谷千代子",min:2,max:4,th:["dobutsu"],pop:3,d:"動物園のかばくんの一日。「どうぶつえんにはるがきた」の書き出しが美しい。"},
+{id:"torikaekko",t:"とりかえっこ",a:"さとうわきこ",min:2,max:4,th:["dobutsu","warai","kotoba"],pop:3,d:"ひよこが出会う動物と鳴き声をとりかえっこ。「にゃんにゃん」と言うひよこに大笑い。"},
+{id:"butatanuki",t:"ぶたたぬききつねねこ",a:"馬場のぼる",ak:"馬場のぼる",min:2,max:4,th:["kotoba","warai"],pop:3,d:"しりとりでお話が進む発明的絵本。読み終わったらしりとり遊びへ。"},
+/* ---- 3〜5歳(くもん3A中心) ---- */
+{id:"harapeko",t:"はらぺこあおむし",a:"エリック・カール",ak:"エリック・カール",min:2,max:5,th:["mushi","tabemono","kagaku"],pe:["nazenaze"],pop:5,ms:464,d:"あおむしが食べて食べて美しいちょうに。穴あきしかけと色彩の世界的名作。",rel:["papa_tsuki","dangomushi"]},
+{id:"papa_tsuki",t:"パパ、お月さまとって!",a:"エリック・カール",ak:"エリック・カール",min:3,max:6,th:["kazoku","kisetsu"],pe:["amaenbo"],pop:4,d:"娘のためにパパが長い長いはしごで月へ。ページが上下に開くダイナミックな愛。"},
+{id:"aokun",t:"あおくんときいろちゃん",a:"レオ・レオーニ",ak:"レオ・レオニ",min:3,max:5,th:["kotoba","kazoku"],pe:["kanjusei"],pop:4,d:"まざると緑になる青と黄色。友情と個性を色だけで描いた抽象絵本の金字塔。"},
+{id:"watashinowanpi",t:"わたしのワンピース",a:"にしまきかやこ",min:2,max:5,th:["oshare"],pe:["kanjusei"],g:"g",pop:4,d:"「ラララン ロロロン」ミシンで縫ったワンピースが花柄に、水玉に。夢みる定番。",rel:["machan_kami"]},
+{id:"shirokumapants",t:"しろくまのパンツ",a:"tupera tupera",min:3,max:6,th:["warai","esagashi"],pe:["yancha"],pop:4,d:"パンツをなくしたしろくまさん。実際にパンツを脱がせる(!)しかけで大爆笑。"},
+{id:"titch",t:"ティッチ",a:"パット・ハッチンス",ak:"パット・ハッチンス",min:3,max:5,th:["kazoku"],pe:["hazukashi"],pop:3,d:"何でも「ちいさい」末っ子ティッチの種が大きく育つ。小さい子の心強い味方。"},
+{id:"juyonhiki_asa",t:"14ひきのあさごはん",a:"いわむらかずお",ak:"いわむらかずお",min:3,max:6,th:["dobutsu","kisetsu","esagashi","tabemono"],pe:["jikkuri"],pop:4,s:"14ひきシリーズ",d:"ねずみの大家族の朝。「いまなんて言った?」と細部を眺めて何十分も遊べる。",rel:["bamukero"]},
+{id:"tebukuro",t:"てぶくろ",a:"ウクライナ民話/ラチョフ",min:3,max:6,th:["dobutsu","kisetsu","mukashi"],pe:["kowagari"],pop:5,ms:338,d:"落ちた手袋に動物が次々「いれて」。ふくらむ手袋の絵に引き込まれる冬の定番。",rel:["garagaradon"]},
+{id:"garagaradon",t:"三びきのやぎのがらがらどん",a:"ノルウェー民話/マーシャ・ブラウン",min:3,max:6,th:["mukashi","bouken","obake"],pe:["kappatsu"],pop:5,ms:290,d:"「だれだ、おれのはしをかたことさせるのは!」トロルとの対決に手に汗握る昔話。",rel:["sanbikikobuta","nezuminosumo"]},
+{id:"bamukero",t:"バムとケロのにちようび",a:"島田ゆか",min:3,max:6,th:["esagashi","warai","tabemono"],pe:["jikkuri"],pop:4,s:"バムとケロ",d:"しっかり者バムと自由人ケロ。隅々まで描き込まれた小物さがしが無限に楽しい。",rel:["mikke"]},
+{id:"senro",t:"せんろはつづく",a:"竹下文子/鈴木まもる",min:2,max:4,th:["norimono"],pe:["nazenaze"],pop:4,s:"せんろはつづく",d:"山があったら? 川があったら? 子どもたちが線路をつなぐ、考える乗り物絵本。",rel:["shuppatsu","oyasumikuruma"]},
+{id:"barbapapa",t:"おばけのバーバパパ",a:"アネット・チゾン/タラス・テイラー",min:3,max:6,th:["obake","bouken"],pop:4,s:"バーバパパ",d:"自由に形を変えるピンクのおばけ。こわくないおばけの入口に。",rel:["mekkira"]},
+{id:"noraneko_pan",t:"ノラネコぐんだん パンこうじょう",a:"工藤ノリコ",min:3,max:6,th:["warai","tabemono"],pe:["yancha"],pop:5,s:"ノラネコぐんだん",d:"「ニャー!」いたずらネコ8匹の大爆発(ドッカーン)。叱られて反省するオチまで完璧。"},
+{id:"yukinohi",t:"ゆきのひ",a:"エズラ・ジャック・キーツ",ak:"キーツ",min:3,max:6,th:["kisetsu"],pe:["kanjusei"],pop:3,d:"雪の朝の「ぎゅっぎゅっ」という足あと。雪遊びの喜びを永遠にした名作。"},
+{id:"shuppatsu",t:"しゅっぱつしんこう!",a:"山本忠敬",ak:"山本忠敬",min:2,max:5,th:["norimono"],pop:4,d:"特急から普通列車へ乗り継いでおじいさんの村へ。正確な車両描写は子鉄も納得。",rel:["jiputa","yaemon"]},
+{id:"rachi",t:"ラチとらいおん",a:"マレーク・ベロニカ",min:3,max:6,th:["kazoku","bouken"],pe:["hazukashi","kowagari"],pop:4,d:"世界一弱虫のラチが小さならいおんと強くなる練習。勇気の育て方を教えてくれる。"},
+{id:"mottainai",t:"もったいないばあさん",a:"真珠まりこ",min:3,max:6,th:["seikatsu","warai"],pop:4,s:"もったいないばあさん",d:"「もったいなーい!」と現れるばあさんが痛快。物を大切にする心が自然と育つ。"},
+{id:"basu_odekake",t:"バスでおでかけ",a:"間瀬なおかた",min:2,max:5,th:["norimono","esagashi","kisetsu"],pe:["jikkuri"],pop:3,d:"バスに乗ってどこへ行く? 窓の外の絵さがしも楽しいクリスマスのおでかけ。"},
+{id:"bochibochi",t:"ぼちぼちいこか",a:"マイク・セイラー/ロバート・グロスマン",min:3,max:6,th:["warai","dobutsu"],pe:["kanjusei","hazukashi"],pop:3,d:"何をやっても失敗するカバくん。「ぼちぼちいこか」の関西弁が心を軽くする。"},
+{id:"chibigorilla",t:"ちびゴリラのちびちび",a:"ルース・ボーンスタイン",min:2,max:5,th:["dobutsu","kazoku"],pe:["amaenbo"],pop:3,d:"大きくなっても「みんなだいすき」。無条件の愛をまっすぐ伝える誕生日の定番。"},
+{id:"aiueobake",t:"あいうえおばけだぞ",a:"五味太郎",ak:"五味太郎",min:3,max:6,th:["kotoba","obake","warai"],pop:3,d:"「あ」から「ん」までおばけがずらり。ひらがな導入がこわ楽しい。"},
+{id:"tomatosan",t:"トマトさん",a:"田中清代",min:3,max:6,th:["tabemono","warai","kisetsu"],pe:["kanjusei"],pop:3,d:"川に入りたい巨大トマトさん。迫力の絵と優しい結末のギャップが癖になる。"},
+{id:"mokumoku",t:"もくもくやかん",a:"かがくいひろし",ak:"かがくいひろし",min:3,max:6,th:["warai","kagaku"],pe:["nazenaze"],pop:3,d:"やかんたちが「もくもく」特訓。だるまさんの作者が描く雨の日が好きになる絵本。"},
+{id:"nanitabe",t:"なにをたべてきたの?",a:"岸田衿子/長野博一",min:3,max:5,th:["tabemono","kotoba"],pop:3,d:"白ぶたくんが食べた果物の色がおなかに透けて…最後のせっけんにクスリ。"},
+{id:"pandorobo",t:"パンどろぼう",a:"柴田ケイコ",min:3,max:6,th:["tabemono","warai"],pe:["yancha"],pop:5,s:"パンどろぼう",d:"「まずい」の衝撃顔で一世を風靡。パンに化けたどろぼうの正体は…現代の大人気作。",rel:["noraneko_pan"]},
+{id:"guri",t:"ぐりとぐら",a:"中川李枝子/大村(山脇)百合子",ak:"中川李枝子",min:3,max:6,th:["tabemono","dobutsu"],pop:5,ms:578,s:"ぐりとぐら",d:"大きな卵で焼く黄色いカステラ。日本中の子どもの「食べたい!」を60年集め続ける。",rel:["sorairo","guri_okyaku","karasupan"]},
+{id:"guri_okyaku",t:"ぐりとぐらのおきゃくさま",a:"中川李枝子/山脇百合子",ak:"中川李枝子",min:3,max:6,th:["tabemono","kisetsu"],pop:4,ms:321,s:"ぐりとぐら",d:"大きな長靴と赤い外套…おきゃくさまの正体は? クリスマスに必ず読みたい。"},
+{id:"soramame",t:"そらまめくんのベッド",a:"なかやみわ",min:3,max:6,th:["kazoku","tabemono"],pe:["kowagari"],pop:4,s:"そらまめくん",d:"ふわふわのベッドを貸せないそらまめくん。「かして」「どうぞ」の気持ちを育てる。"},
+{id:"kyabetsu",t:"キャベツくん",a:"長新太",ak:"長新太",min:4,max:7,th:["warai","tabemono"],pe:["nazenaze","yancha"],pop:4,d:"「おまえをたべる!」「ブキャ!」ナンセンスの巨匠が放つ空飛ぶキャベツの問答。",rel:["onara_cho"]},
+{id:"watashitoasonde",t:"わたしとあそんで",a:"マリー・ホール・エッツ",ak:"エッツ",min:3,max:6,th:["dobutsu","kisetsu"],pe:["hazukashi","kanjusei"],pop:3,d:"追いかけると逃げる動物たち。じっとしていると…。静けさの価値を教える名作。"},
+{id:"sutekina3",t:"すてきな三にんぐみ",a:"トミー・ウンゲラー",min:4,max:7,th:["bouken","obake"],pe:["yancha"],pop:4,d:"黒マントの泥棒3人組が孤児たちの英雄に。ダークで格好いい大どんでん返し。"},
+{id:"samugari",t:"さむがりやのサンタ",a:"レイモンド・ブリッグズ",min:4,max:7,th:["kisetsu","warai"],pop:3,d:"「やれやれまたクリスマスか」とぼやくサンタ。コマ割り漫画絵本の傑作。"},
+{id:"doronko",t:"どろんこハリー",a:"ジーン・ジオン",min:3,max:6,th:["dobutsu","warai"],pe:["yancha"],pop:4,s:"ハリーのシリーズ",d:"お風呂ぎらいの白い犬が真っ黒に。家族に気づいてもらえるかドキドキの定番。"},
+{id:"morinonaka",t:"もりのなか",a:"マリー・ホール・エッツ",ak:"エッツ",min:3,max:6,th:["dobutsu","bouken"],pe:["kowagari","jikkuri"],pop:3,d:"紙の帽子でらっぱを吹いて森を行進。モノクロの絵が想像力を静かに燃やす。"},
+{id:"kaiju",t:"かいじゅうたちのいるところ",a:"モーリス・センダック",ak:"センダック",min:4,max:7,th:["bouken","obake"],pe:["yancha"],pop:5,d:"いたずらマックスがかいじゅうの王さまに。「かいじゅうおどりをはじめよう!」",rel:["sutekina3"]},
+{id:"madeleine",t:"げんきなマドレーヌ",a:"ルドウィッヒ・ベーメルマンス",min:4,max:7,th:["bouken","oshare"],pe:["kappatsu"],g:"g",pop:3,s:"マドレーヌ",d:"パリの寄宿舎の一番小さくて一番勇敢な女の子。おしゃれで痛快な冒険譚。"},
+{id:"asae",t:"あさえとちいさいいもうと",a:"筒井頼子/林明子",ak:"林明子",min:4,max:7,th:["kazoku"],pe:["kanjusei"],pop:3,d:"妹を守ろうとするあさえの必死さに、きょうだいのいる子はみんな共感する。"},
+{id:"gurunpa",t:"ぐるんぱのようちえん",a:"西内ミナミ/堀内誠一",min:3,max:6,th:["dobutsu","kazoku"],pe:["hazukashi"],pop:5,ms:253,d:"失敗続きのぞうぐるんぱが最後に大活躍。「どこかに居場所がある」と伝えたい時に。"},
+{id:"sanbikikobuta",t:"三びきのこぶた",a:"イギリス昔話/瀬田貞二訳",min:3,max:6,th:["mukashi","obake"],pop:4,d:"レンガの家は吹き飛ばない。くり返しの心地よさと知恵の勝利、昔話の入門に。"},
+{id:"nezuminosumo",t:"ねずみのすもう",a:"日本昔話/おざわとしお再話",min:4,max:7,th:["mukashi","warai"],pop:3,d:"「でんかしょ、でんかしょ」。貧乏ねずみを応援したくなる、優しさが残る昔話。"},
+{id:"karasupan",t:"からすのパンやさん",a:"かこさとし",ak:"かこさとし",min:3,max:6,th:["tabemono"],pe:["jikkuri"],pop:5,ms:279,s:"かこさとし おはなしのほん",d:"80種類のパンが並ぶ見開きは絵本史に残る壮観。何度読んでも「どれがいい?」が続く。",rel:["pandorobo","komatta"]},
+{id:"ofurodaisuki",t:"おふろだいすき",a:"松岡享子/林明子",ak:"林明子",min:3,max:6,th:["seikatsu","bouken"],pe:["jikkuri"],pop:3,d:"お風呂にカメやペンギン、最後はクジラまで! 湯気の中の大冒険。"},
+{id:"dangomushi",t:"ぼく、だんごむし",a:"得田之久/たかはしきよし",min:4,max:7,th:["mushi","kagaku"],pe:["nazenaze"],pop:3,d:"だんごむしが自分で語る生態のふしぎ。虫好きの「なんで?」に全部答える。",rel:["mushi_undokai"]},
+{id:"corduroy",t:"くまのコールテンくん",a:"ドン・フリーマン",min:3,max:6,th:["kazoku","dobutsu"],pe:["kanjusei"],pop:3,d:"ボタンのとれた売れ残りのくまを買いに来た女の子。「ともだちってこういうの」。"},
+{id:"hyakkai",t:"100かいだてのいえ",a:"いわいとしお",ak:"いわいとしお",min:4,max:7,th:["kagaku","esagashi"],pe:["jikkuri","nazenaze"],pop:4,s:"100かいだてのいえ",d:"縦にめくって100階へ! 10階ごとの住人と数の世界に夢中になる。",rel:["umi_hyakkai"]},
+{id:"orusuban",t:"はじめてのおるすばん",a:"しみずみちを",min:3,max:6,th:["seikatsu","kazoku"],pe:["kowagari"],pop:3,d:"ひとりのお留守番のドキドキを丁寧に描く。「こわかったね、えらかったね」と一緒に。"},
+{id:"okinaoimo",t:"おおきなおおきなおいも",a:"赤羽末吉",min:4,max:7,th:["tabemono","warai"],pe:["nazenaze"],pop:4,d:"雨で流れた芋掘りの代わりに、想像の中で育てた巨大芋で大冒険。想像力の勝利。"},
+{id:"suikanotane",t:"すいかのたね",a:"さとうわきこ",min:3,max:6,th:["tabemono","kisetsu"],pe:["yancha"],pop:3,s:"ばばばあちゃん",d:"ばばばあちゃんが埋めたすいかのたねをめぐる大騒動。夏に読みたい一冊。"},
+{id:"daipinch",t:"大ピンチずかん",a:"鈴木のりたけ",min:4,max:8,th:["warai","kagaku","seikatsu"],pe:["nazenaze"],pop:5,s:"大ピンチずかん",d:"「牛乳がない」等の大ピンチをレベル別に図鑑化。こどもの本総選挙1位の大ヒット。"},
+{id:"uzura",t:"うずらちゃんのかくれんぼ",a:"きもとももこ",min:1,max:3,th:["esagashi","dobutsu"],pe:["jikkuri"],pop:4,d:"うずらちゃんとひよこちゃんのかくれんぼ。「もういいかい」「まあだだよ」。"},
+{id:"kyodaina",t:"きょだいな きょだいな",a:"長谷川摂子/降矢なな",min:3,max:6,th:["kotoba","warai","bouken"],pe:["kappatsu"],pop:3,d:"「あったとさ あったとさ」巨大ピアノに巨大せっけん。リズムと空想の祭り。"},
+{id:"madokara",t:"まどから おくりもの",a:"五味太郎",ak:"五味太郎",min:2,max:5,th:["kisetsu","esagashi","warai"],pop:3,d:"窓の穴から見えるのはだれ? サンタさんの早とちりが楽しいクリスマスしかけ絵本。"},
+{id:"sorairo",t:"そらいろのたね",a:"中川李枝子/大村百合子",ak:"中川李枝子",min:3,max:6,th:["kazoku","bouken"],pop:4,d:"そらいろのたねから空色の家が育つ。ぐりとぐらもこっそり登場する姉妹作。"},
+{id:"ookami7",t:"おおかみと七ひきのこやぎ",a:"グリム童話/ホフマン絵",min:3,max:6,th:["mukashi","obake"],pe:["kowagari"],pop:4,d:"「おかあさんだよ」の声のこわさと、時計の中の末っ子の機転。グリムの入門に。"},
+{id:"kurokun",t:"くれよんのくろくん",a:"なかやみわ",min:3,max:6,th:["kotoba","kazoku"],pe:["hazukashi"],pop:4,s:"くれよんのくろくん",d:"仲間はずれのくろくんが花火の夜に大活躍。「みんな違う役割がある」が届く。"},
+{id:"ninjin_akai",t:"にんじんさんがあかいわけ",a:"松谷みよ子/和歌山静子",ak:"松谷みよ子",min:2,max:5,th:["mukashi","tabemono"],pop:3,d:"お風呂の入り方で色が決まった!? ユーモラスな由来話。自己肯定感の絵本としても。"},
+/* ---- 5〜7歳(くもん2A/A中心) ---- */
+{id:"okinakabu",t:"おおきなかぶ",a:"ロシア民話/A・トルストイ",min:2,max:5,th:["mukashi","kotoba"],pe:["kappatsu"],pop:5,ms:343,d:"「うんとこしょ、どっこいしょ!」全員で声を合わせて抜きたい昔話の王様。",rel:["tebukuro","sanbikikobuta"]},
+{id:"peter_isu",t:"ピーターのいす",a:"エズラ・ジャック・キーツ",ak:"キーツ",min:4,max:7,th:["kazoku"],pe:["hazukashi","kanjusei"],pop:3,d:"妹に取られていく「ぼくのもの」。お兄ちゃんお姉ちゃんになる子の心の準備に。"},
+{id:"mekkira",t:"めっきらもっきら どおんどん",a:"長谷川摂子/ふりやなな",min:4,max:7,th:["obake","bouken"],pe:["yancha","kappatsu"],pop:4,d:"へんてこな歌で異界へ。妖怪たちと遊ぶ一夜のワクワクとちょっぴりの心細さ。",rel:["kaiju","oshiire"]},
+{id:"shiroikuro_usagi",t:"しろいうさぎとくろいうさぎ",a:"ガース・ウィリアムズ",min:4,max:7,th:["dobutsu","kazoku"],pe:["kanjusei"],pop:4,ms:254,d:"「いつもいっしょにいられますように」。愛を願うことの尊さを描いた永遠の名作。"},
+{id:"juippiki",t:"11ぴきのねこ",a:"馬場のぼる",ak:"馬場のぼる",min:4,max:7,th:["dobutsu","warai","bouken"],pe:["yancha"],pop:4,s:"11ぴきのねこ",d:"とらねこ大将と仲間たちの大きな魚との知恵比べ。オチのゆるさがたまらない。",rel:["noraneko_pan"]},
+{id:"dozonoisu",t:"どうぞのいす",a:"香山美子/柿本幸造",min:3,max:6,th:["kazoku","dobutsu","tabemono"],pe:["kowagari","kanjusei"],pop:4,d:"「どうぞ」が連鎖する優しさのリレー。思いやりの意味が体温で伝わる。",rel:["tomodachiya","corduroy"]},
+{id:"tomodachiya",t:"ともだちや",a:"内田麟太郎/降矢なな",min:4,max:7,th:["kazoku","warai"],pe:["hazukashi"],pop:4,s:"おれたち、ともだち!",d:"「ともだち1時間100円」で売り出したキツネが本物の友情に出会う。友だち作りの応援歌。"},
+{id:"kontoaki",t:"こんとあき",a:"林明子",ak:"林明子",min:4,max:7,th:["kazoku","bouken"],pe:["kowagari","amaenbo"],pop:4,d:"ぬいぐるみのこんと あきの電車の旅。「だいじょうぶ、だいじょうぶ」が守ってくれる。",rel:["hajimete_otsukai"]},
+{id:"zutto_daisuki",t:"ずーっと ずっと だいすきだよ",a:"ハンス・ウィルヘルム",min:4,max:8,th:["dobutsu","kazoku"],pe:["kanjusei"],pop:4,d:"犬のエルフィーとの別れ。「だいすき」を毎日言葉にする大切さを教えてくれる。"},
+{id:"george",t:"ひとまねこざる",a:"H・A・レイ",min:3,max:6,th:["dobutsu","warai"],pe:["yancha"],pop:4,s:"おさるのジョージ",d:"好奇心が止まらないこざるのジョージ。失敗しても憎めない、やんちゃの代弁者。"},
+{id:"jiputa",t:"しょうぼうじどうしゃ じぷた",a:"渡辺茂男/山本忠敬",ak:"山本忠敬",min:3,max:6,th:["norimono"],pe:["hazukashi"],pop:5,ms:224,d:"ちびっこ消防車じぷたが山火事で大活躍。「小さくたってすごい」に励まされる。",rel:["otasuke"]},
+{id:"yaemon",t:"きかんしゃやえもん",a:"阿川弘之/岡部冬彦",min:4,max:7,th:["norimono"],pe:["kanjusei"],pop:4,d:"おんぼろ機関車やえもんの怒りと再生。乗り物絵本にして泣ける人情話。",rel:["chuchu"]},
+{id:"chuchu",t:"いたずらきかんしゃちゅうちゅう",a:"バージニア・リー・バートン",ak:"バートン",min:4,max:7,th:["norimono","bouken"],pe:["yancha"],pop:3,d:"逃げ出した機関車ちゅうちゅうの大疾走。スピード感あふれる画面に釘づけ。"},
+{id:"chiisaiouchi",t:"ちいさいおうち",a:"バージニア・リー・バートン",ak:"バートン",min:5,max:8,th:["kisetsu","kagaku"],pe:["kanjusei","jikkuri"],pop:4,d:"田舎の小さい家が都会に飲み込まれ…時の流れを描いた絵本文学の最高峰のひとつ。"},
+{id:"hananosuki_ushi",t:"はなのすきなうし",a:"マンロー・リーフ",min:4,max:7,th:["dobutsu"],pe:["hazukashi","kanjusei"],pop:3,d:"闘牛場でも花の匂いをかぐ牛のフェルジナンド。「そのままでいい」という強さ。"},
+{id:"wasurerarenai",t:"わすれられないおくりもの",a:"スーザン・バーレイ",min:5,max:8,th:["kazoku","dobutsu"],pe:["kanjusei"],pop:4,d:"アナグマが遺した知恵と思い出。大切な人の死をあたたかく語れる貴重な一冊。"},
+{id:"komatta",t:"こまったさんのスパゲティ",a:"寺村輝夫/岡本颯子",min:6,max:8,th:["tabemono","warai"],pop:3,s:"こまったさん",d:"「こまった、こまった」が口ぐせの奥さんの不思議クッキング。幼年童話デビューに。"},
+{id:"swimmy",t:"スイミー",a:"レオ・レオニ/谷川俊太郎訳",ak:"レオ・レオニ",min:4,max:8,th:["umi","kazoku"],pe:["hazukashi"],pop:5,d:"「ぼくが、めになろう」。小さな黒い魚の知恵と勇気。教科書でも愛される傑作。",rel:["nijiiro"]},
+{id:"nijiiro",t:"にじいろのさかな",a:"マーカス・フィスター",min:4,max:7,th:["umi","kazoku"],pe:["kanjusei"],pop:4,d:"きらきらうろこを分けてあげたら…。分かち合う喜びを輝くうろこと共に。"},
+{id:"umi_hyakkai",t:"うみの100かいだてのいえ",a:"いわいとしお",ak:"いわいとしお",min:4,max:7,th:["umi","esagashi"],pe:["jikkuri"],pop:4,s:"100かいだてのいえ",d:"海に落ちた人形てんちゃんが100階の海底へ。海の生き物ずかんとしても楽しい。"},
+{id:"elmer_bouken",t:"エルマーのぼうけん",a:"ルース・S・ガネット",min:5,max:8,th:["bouken","kyoryu"],pe:["nazenaze"],pop:4,s:"エルマーのぼうけん",d:"りゅうの子を助ける知恵と道具の大冒険。「読み聞かせで章の本」への最高の入口。",rel:["zorori","oshiire"]},
+{id:"oshiire",t:"おしいれのぼうけん",a:"古田足日/田畑精一",min:5,max:8,th:["obake","bouken"],pe:["yancha","kowagari"],pop:5,ms:244,d:"おしいれの奥はねずみばあさんの世界。こわさと友情と冒険の全部が詰まった傑作。"},
+{id:"iyaiyaen",t:"いやいやえん",a:"中川李枝子/大村百合子",ak:"中川李枝子",min:4,max:7,th:["warai","bouken"],pe:["yancha"],pop:4,d:"わがまま全開のしげるが行く不思議な保育園。「ぐりとぐら」コンビの幼年童話。"},
+{id:"hyakumankai",t:"100万回生きたねこ",a:"佐野洋子",min:5,max:8,th:["dobutsu","kazoku"],pe:["kanjusei"],pop:4,ms:251,d:"100万回死んで生き返ったねこが本当に愛した一匹。大人も泣く永遠の物語。"},
+{id:"momotaro",t:"ももたろう",a:"松居直/赤羽末吉",min:4,max:7,th:["mukashi","bouken"],pe:["kappatsu"],pop:4,d:"「にっぽんいちのきびだんご」。福音館の定番、絵と語りの品格が光る決定版の桃太郎。",rel:["nezuminosumo"]},
+{id:"omaeumaso",t:"おまえ うまそうだな",a:"宮西達也",ak:"宮西達也",min:4,max:7,th:["kyoryu","kazoku"],pe:["kanjusei"],pop:4,s:"ティラノサウルスシリーズ",d:"食べようとした赤ちゃん恐竜に「おとうさーん」。強面ティラノの愛に涙する傑作。",rel:["anatawozutto","zutto_daisuki"]},
+{id:"anatawozutto",t:"あなたをずっとずっとあいしてる",a:"宮西達也",ak:"宮西達也",min:4,max:7,th:["kyoryu","kazoku"],pe:["amaenbo","kanjusei"],pop:4,s:"ティラノサウルスシリーズ",d:"草食恐竜のママが拾った卵はティラノの子。種を超えた親子愛に胸が熱くなる。"},
+{id:"kyoryuzukan",t:"恐竜図鑑(MOVE/LIVEなど)",a:"講談社/学研ほか",min:4,max:8,th:["kyoryu","kagaku"],pe:["nazenaze","jikkuri"],pop:4,d:"恐竜好きの「なんで?」に本気で応える一冊。読み聞かせは好きなページからでOK。"},
+{id:"mikke",t:"ミッケ!",a:"ジーン・マルゾーロ/W・ウィック",min:4,max:8,th:["esagashi"],pe:["jikkuri"],pop:4,s:"ミッケ!",d:"写真の中からおもちゃや小物を探す絵さがしの金字塔。親子対決が白熱する。",rel:["wally"]},
+{id:"wally",t:"ウォーリーをさがせ!",a:"マーティン・ハンドフォード",min:5,max:8,th:["esagashi"],pe:["jikkuri"],pop:4,ms:254,s:"ウォーリーをさがせ!",d:"群衆の中の赤白ボーダーを探せ! 集中力と観察眼が育つ世界的シリーズ。"},
+{id:"oshiritantei",t:"おしりたんてい",a:"トロル",min:5,max:8,th:["warai","esagashi"],pe:["nazenaze","yancha"],pop:5,s:"おしりたんてい",d:"「フーム、においますね」。推理×おしり×迷路。自分で本を読む力への架け橋。",rel:["zorori"]},
+{id:"zorori",t:"かいけつゾロリ",a:"原ゆたか",min:6,max:8,th:["warai","bouken"],pe:["yancha"],pop:5,s:"かいけつゾロリ",d:"いたずらの王者を目指すゾロリの発明と失敗。30年以上小学生の心を掴んで離さない。"},
+{id:"princess_shu",t:"ディズニープリンセス おはなし集",a:"ディズニー",min:3,max:7,th:["oshare","mukashi"],g:"g",pop:4,d:"シンデレラからラプンツェルまで。プリンセス好きの「もっと読んで!」に応える一冊。",rel:["cinderella"]},
+{id:"cinderella",t:"シンデレラ",a:"ペロー童話",min:3,max:7,th:["oshare","mukashi"],g:"g",pop:4,d:"魔法のドレスとガラスの靴。世界で最も愛される変身譚は読み聞かせでこそ輝く。",rel:["ningyohime"]},
+{id:"ningyohime",t:"にんぎょひめ",a:"アンデルセン童話",min:4,max:7,th:["oshare","mukashi","umi"],pe:["kanjusei"],g:"g",pop:3,d:"声と引き換えの恋。切ない結末まで含めて、心を耕すアンデルセンの名作。"},
+{id:"machan_kami",t:"まあちゃんのながいかみ",a:"たかどのほうこ",min:4,max:7,th:["oshare","warai"],pe:["nazenaze"],g:"g",pop:3,d:"「あたしのかみはね、もっとながーくのびるの」。空想がどこまでも広がる自慢合戦。"},
+{id:"unkoshiritori",t:"うんこしりとり",a:"tupera tupera",min:3,max:6,th:["warai","kotoba"],pe:["yancha"],pop:4,d:"「うんこ」で始まるしりとりが延々続く。笑いすぎて読み聞かせにならない危険あり。"},
+{id:"onara_cho",t:"おなら",a:"長新太",ak:"長新太",min:3,max:6,th:["warai","kagaku"],pe:["nazenaze","yancha"],pop:3,d:"おならはなぜ出る? どうして臭い? 笑いながら実は科学する怪作。"},
+{id:"roger",t:"おやすみ、ロジャー",a:"カール=ヨハン・エリーン",min:3,max:6,th:["oyasumi"],pop:4,d:"心理学的手法で眠りに誘う「魔法のぐっすり絵本」。寝かしつけ最終兵器として世界的ヒット。"},
+{id:"yorukuma",t:"よるくま",a:"酒井駒子",min:2,max:5,th:["oyasumi","kazoku"],pe:["amaenbo","kanjusei"],pop:4,d:"夜にやってきた小さなよるくまとお母さん探し。切なくて優しい夜の傑作。"},
+{id:"mounenne",t:"もう ねんね",a:"松谷みよ子/瀬川康男",ak:"松谷みよ子",min:0,max:2,th:["oyasumi"],pe:["amaenbo"],pop:3,s:"松谷みよ子あかちゃんの本",d:"いぬもねこも「ねんね」。眠りへのカウントダウンにぴったりの静かな一冊。"},
+{id:"oyasumikuruma",t:"おやすみ、はたらくくるまたち",a:"シェリー・ダスキー・リンカー",min:2,max:5,th:["norimono","oyasumi"],pop:4,d:"工事現場の車たちも一日の仕事を終えておやすみなさい。乗り物好きの寝かしつけ決定版。"},
+{id:"kankan_densha",t:"カンカンカン でんしゃがくるよ",a:"津田光郎",min:1,max:3,th:["norimono"],pop:3,d:"踏切「カンカンカン」に貨物列車、特急…電車好きの1歳児が無限リピートする絵本。"},
+{id:"zakkun",t:"ざっくん! ショベルカー",a:"視覚デザイン研究所",min:1,max:3,th:["norimono"],pop:3,d:"「ざっくんざっくん」働くショベルカー。重機好きのハートを鷲づかみ。"},
+{id:"otasuke",t:"おたすけこびと",a:"なかがわちひろ/コヨセ・ジュンジ",min:3,max:6,th:["norimono","tabemono","warai"],pe:["jikkuri"],pop:4,d:"働く車を操る小人たちが作る巨大な◯◯。乗り物×お菓子の夢の共演。"},
+{id:"hakobu",t:"はこぶ",a:"鎌田歩",min:3,max:6,th:["norimono","kagaku"],pe:["nazenaze"],pop:3,d:"「はこぶ」の進化を人力から飛行機まで。乗り物好きが物流博士になる絵本。"},
+{id:"shinkansen1nichi",t:"しんかんせんの1にち",a:"ビコロール",min:4,max:7,th:["norimono","kagaku"],pe:["jikkuri"],pop:3,d:"新幹線の一日に密着。時刻や仕組みも学べて新幹線好きにはたまらない。"},
+{id:"thomas",t:"3だいの機関車(きかんしゃトーマス原作)",a:"ウィルバート・オードリー",min:3,max:6,th:["norimono"],pop:3,s:"きかんしゃトーマス",d:"テレビでおなじみトーマスの原作絵本。原点の素朴な語りも魅力。"},
+{id:"eetokoro",t:"ええところ",a:"くすのきしげのり",min:4,max:8,th:["kazoku"],pe:["hazukashi","kanjusei"],pop:3,d:"「うちなんもええところない」というあいちゃんの一番ええところとは。自己肯定感の名作。"},
+{id:"kiminokoto",t:"きみのことが だいすき",a:"いぬいさえこ",min:3,max:7,th:["kazoku"],pe:["kowagari","kanjusei"],pop:4,d:"「できなくても、だいじょうぶ」。不安な心にそっと寄り添う言葉の宝箱。"},
+{id:"elmer_zou",t:"ぞうのエルマー",a:"デビッド・マッキー",min:3,max:6,th:["dobutsu","kazoku"],pe:["hazukashi"],pop:3,s:"ぞうのエルマー",d:"パッチワーク模様のぞうエルマー。「みんなと違う」が最高の魅力になる。"},
+{id:"hajimete_otsukai",t:"はじめてのおつかい",a:"筒井頼子/林明子",ak:"林明子",min:3,max:6,th:["seikatsu","kazoku"],pe:["hazukashi","kowagari"],pop:5,ms:260,d:"牛乳を買いに行く5歳のみいちゃんの大冒険。転んでも立ち上がる姿に親も涙。",rel:["kontoaki","orusuban","asae"]},
+{id:"hananoana",t:"はなのあなのはなし",a:"やぎゅうげんいちろう",min:4,max:7,th:["kagaku","warai"],pe:["nazenaze"],pop:3,d:"はなのあなはなぜある? 体の不思議を笑いながら学ぶかがく絵本の入門。"},
+{id:"shizuku",t:"しずくのぼうけん",a:"マリア・テルリコフスカ",min:4,max:7,th:["kagaku","bouken"],pe:["nazenaze"],pop:3,d:"水のしずくが蒸気になり氷になり…水の循環を冒険物語で体感するかがく絵本。"},
+{id:"shippo",t:"しっぽのはたらき",a:"川田健/薮内正幸",min:3,max:6,th:["kagaku","dobutsu"],pe:["nazenaze"],pop:3,d:"「これはだれのしっぽ?」クイズ形式で動物のしっぽの役割を学ぶ。かがく絵本の古典。"},
+{id:"mushi_undokai",t:"むしたちのうんどうかい",a:"得田之久/久住卓也",min:4,max:7,th:["mushi","warai"],pe:["kappatsu"],pop:3,d:"カブトムシもバッタも大集合の大運動会。虫好きの子の運動会シーズンに。"},
+{id:"naitaakaoni",t:"ないたあかおに",a:"浜田廣介",min:5,max:8,th:["kazoku","mukashi"],pe:["kanjusei"],pop:4,d:"人間と友だちになりたい赤鬼と、身を引く青鬼。友情の物語として日本童話の最高峰。"},
+{id:"mikke_christmas",t:"クリスマスのふしぎなはこ",a:"長谷川摂子/斉藤俊行",min:3,max:6,th:["kisetsu","kazoku"],pop:3,d:"クリスマスの朝に見つけた不思議な箱の中には…。静かな余韻のクリスマス絵本。"},
+{id:"santa100",t:"100にんのサンタクロース",a:"谷口智則",min:3,max:7,th:["kisetsu","esagashi"],pe:["jikkuri"],pop:3,d:"100人のサンタが総出でクリスマス準備。お気に入りのサンタ探しが止まらない。"}
+];
+
+/* ================= 状態 ================= */
+const state = { age:null, gender:null, themes:new Set(), pers:new Set(), read:[] , page:0 };
+
+/* ================= UI構築 ================= */
+const ageChips = document.getElementById("ageChips");
+["0歳","1歳","2歳","3歳","4歳","5歳","6歳","小学生"].forEach((l,i)=>{
+  const b=document.createElement("button");b.className="chip";b.textContent=l;
+  b.onclick=()=>{ state.age = (state.age===i)? null : i;
+    [...ageChips.children].forEach((c,j)=>c.classList.toggle("on", state.age===j)); refresh(); };
+  ageChips.appendChild(b);
+});
+const genderChips=document.getElementById("genderChips");
+[["b","👦 男の子"],["g","👧 女の子"]].forEach(([k,l])=>{
+  const b=document.createElement("button");b.className="chip";b.textContent=l;
+  b.onclick=()=>{ state.gender=(state.gender===k)?null:k;
+    [...genderChips.children].forEach(c=>c.classList.toggle("on", c===b && state.gender===k)); refresh(); };
+  genderChips.appendChild(b);
+});
+const themeChips=document.getElementById("themeChips");
+Object.entries(THEMES).forEach(([k,v])=>{
+  const b=document.createElement("button");b.className="chip";
+  b.innerHTML=`<span class="em">${v.e}</span>${v.l}`;
+  b.onclick=()=>{ state.themes.has(k)?state.themes.delete(k):state.themes.add(k);
+    b.classList.toggle("on"); refresh(); };
+  themeChips.appendChild(b);
+});
+const persChips=document.getElementById("persChips");
+Object.entries(PERS).forEach(([k,v])=>{
+  const b=document.createElement("button");b.className="chip";
+  b.innerHTML=`<span class="em">${v.e}</span>${v.l}`;
+  b.title=v.note;
+  b.onclick=()=>{
+    if(state.pers.has(k)){ state.pers.delete(k); b.classList.remove("on","g2"); }
+    else{ state.pers.add(k); b.classList.add("on","g2"); }
+    refresh(); };
+  persChips.appendChild(b);
+});
+/* datalist */
+const dl=document.getElementById("bookTitles");
+BOOKS.forEach(b=>{const o=document.createElement("option");o.value=b.t;dl.appendChild(o);});
+/* read books */
+const readInput=document.getElementById("readInput"), readListEl=document.getElementById("readList");
+function addRead(){
+  const v=readInput.value.trim(); if(!v) return;
+  if(!state.read.includes(v)) state.read.push(v);
+  readInput.value=""; renderRead(); refresh();
+}
+document.getElementById("readAdd").onclick=addRead;
+readInput.addEventListener("keydown",e=>{ if(e.key==="Enter"){e.preventDefault();addRead();} });
+readInput.addEventListener("change",()=>{ if(BOOKS.some(b=>b.t===readInput.value.trim())) addRead(); });
+function renderRead(){
+  readListEl.innerHTML="";
+  state.read.forEach((t,i)=>{
+    const s=document.createElement("span");s.className="readtag";
+    s.innerHTML=`📖 ${t} <b data-i="${i}">✕</b>`;
+    s.querySelector("b").onclick=()=>{state.read.splice(i,1);renderRead();refresh();};
+    readListEl.appendChild(s);
+  });
+}
+
+/* ================= 推薦ロジック ================= */
+function norm(s){return s.replace(/[ 　!！?？・、。]/g,"").toLowerCase();}
+function findBook(title){const n=norm(title);return BOOKS.find(b=>norm(b.t)===n||norm(b.t).includes(n)&&n.length>=3);}
+
+function recommend(){
+  const readBooks = state.read.map(findBook).filter(Boolean);
+  const readTitles = new Set(state.read.map(norm));
+  const readIds = new Set(readBooks.map(b=>b.id));
+  const results=[];
+  for(const b of BOOKS){
+    if(readIds.has(b.id) || readTitles.has(norm(b.t))) continue;
+    let score = b.pop*5; const why=[];
+    /* 年齢 */
+    if(state.age!==null){
+      const a=state.age;
+      if(a>=b.min && a<=b.max){ score+=42; why.push(`${a===7?"小学生":a+"歳"}にぴったり`); }
+      else{
+        const d=Math.min(Math.abs(a-b.min),Math.abs(a-b.max));
+        if(d===1){ score+=14; why.push(a<b.min?"少し先取りで楽しめる":"今でも楽しめる定番"); }
+        else score-=28*d;
+      }
+    }
+    /* テーマ */
+    let tm=0;
+    for(const t of state.themes){ if(b.th.includes(t)){ tm++; if(tm<=2){score+= tm===1?28:14; why.push(`${THEMES[t].l}好きさんに`);} } }
+    /* 性格 */
+    let pm=0;
+    for(const p of state.pers){ if((b.pe||[]).includes(p)){ pm++; if(pm<=2){score+=16; why.push(`${PERS[p].l}の子に◎`);} } }
+    /* 性別(ごく弱く) */
+    if(state.gender && b.g===state.gender) score+=6;
+    /* 既読本との関連 */
+    for(const r of readBooks){
+      if(b.s && r.s && b.s===r.s){ score+=34; why.push(`『${r.t}』と同じシリーズ`); continue; }
+      if(b.ak && r.ak && b.ak===r.ak){ score+=16; why.push(`『${r.t}』と同じ作者`); }
+      if((r.rel||[]).includes(b.id)||(b.rel||[]).includes(r.id)){ score+=22; why.push(`『${r.t}』が好きならコレ`); }
+      else{ const shared=b.th.filter(t=>r.th.includes(t)).length; if(shared) score+=Math.min(shared*3,6); }
+    }
+    /* ベストセラー情報 */
+    if(b.ms) why.push(`発行${b.ms}万部の定番`);
+    else if(b.pop>=5) why.push("みんなに愛される人気作");
+    results.push({b,score,why:[...new Set(why)].slice(0,3)});
+  }
+  results.sort((x,y)=> y.score-x.score || y.b.pop-x.b.pop || (x.b.t<y.b.t?-1:1));
+  return results;
+}
+
+/* ================= 描画 ================= */
+const resEl=document.getElementById("results"), moreBtn=document.getElementById("more");
+const PAGE=10;
+function conditionSummary(){
+  const parts=[];
+  if(state.age!==null) parts.push(state.age===7?"小学生":`${state.age}歳`);
+  if(state.gender) parts.push(state.gender==="b"?"男の子":"女の子");
+  if(state.themes.size) parts.push([...state.themes].map(t=>THEMES[t].l).join("・")+"が好き");
+  if(state.pers.size) parts.push([...state.pers].map(p=>PERS[p].l).join("・"));
+  if(state.read.length) parts.push(`読んだ本${state.read.length}冊を考慮`);
+  return parts.length? parts.join(" / ") : "条件未指定 → みんなに愛される定番からご紹介";
+}
+function render(){
+  const recs=recommend();
+  const shown=recs.slice(0, PAGE*(state.page+1));
+  resEl.innerHTML=`<div class="res-head"><h2>📚 おすすめの絵本</h2><p>${conditionSummary()}</p></div>`;
+  if(!shown.length){ resEl.innerHTML+=`<div class="empty">条件に合う本が見つかりませんでした。条件を減らしてみてください。</div>`; moreBtn.style.display="none"; return; }
+  shown.forEach((r,i)=>{
+    const b=r.b;
+    const card=document.createElement("div");card.className="book";card.style.animationDelay=`${(i%PAGE)*0.05}s`;
+    const ageLabel = `${b.min}歳${b.max>=8?"〜小学生":"〜"+b.max+"歳"}ごろ`;
+    card.innerHTML=`
+      <div class="rank">No.<span>${i+1}</span></div>
+      <div>
+        <h3>${b.t}</h3>
+        <div class="meta">
+          <span>${b.a}</span>
+          <span class="badge-age">▸ ${ageLabel}</span>
+          ${b.s?`<span class="badge-series">📚 ${b.s}シリーズ</span>`:""}
+        </div>
+        <p class="desc">${b.d}</p>
+        <div class="why">${r.why.map(w=>`<span>${w}</span>`).join("")}</div>
+        <a class="booklink" target="_blank" rel="noopener"
+           href="https://www.google.com/search?q=${encodeURIComponent("絵本 "+b.t)}">この本をくわしく見る →</a>
+      </div>`;
+    resEl.appendChild(card);
+  });
+  moreBtn.style.display = recs.length>shown.length ? "inline-block" : "none";
+}
+function refresh(){ state.page=0; render(); }
+document.getElementById("go").onclick=()=>{ state.page=0; render(); document.getElementById("results").scrollIntoView({behavior:"smooth"}); };
+moreBtn.onclick=()=>{ state.page++; render(); };
+document.getElementById("reset").onclick=()=>{
+  state.age=null;state.gender=null;state.themes.clear();state.pers.clear();state.read=[];state.page=0;
+  document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on","g2"));
+  renderRead(); render();
+};
+/* 初期表示: 定番人気 */
+render();
+</script>
+</body>
+</html>
